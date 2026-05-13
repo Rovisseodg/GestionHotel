@@ -1,0 +1,445 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<diagram program="umlet" version="15.0.0">
+  <zoom_level>10</zoom_level>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>50</x>
+      <y>50</y>
+      <w>200</w>
+      <h>150</h>
+    </coordinates>
+    <panel_attributes>**Chambre**
+--
+- id: int
+- numero: String
+- type: String
+- prixNuit: double
+- disponible: boolean
+--
++ getId(): int
++ getNumero(): String
++ getType(): String
++ getPrixNuit(): double
++ isDisponible(): boolean
++ nombreNuits(debut, fin): long</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>350</x>
+      <y>50</y>
+      <w>200</w>
+      <h>150</h>
+    </coordinates>
+    <panel_attributes>**Client**
+--
+- id: int
+- nom: String
+- prenom: String
+- email: String
+- telephone: String
+--
++ getId(): int
++ getNom(): String
++ getPrenom(): String
++ getEmail(): String
++ getTelephone(): String
++ getFullName(): String
++ isValid(): boolean</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>650</x>
+      <y>50</y>
+      <w>250</w>
+      <h>180</h>
+    </coordinates>
+    <panel_attributes>**Reservation**
+--
+- id: int
+- chambre: Chambre
+- client: Client
+- dateArrivee: LocalDate
+- dateDepart: LocalDate
+- montant: double
+- statut: String
+--
++ getId(): int
++ calculerMontant(): double
++ getNombreNuits(): long
++ isActive(): boolean
++ annuler(): void</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>950</x>
+      <y>50</y>
+      <w>200</w>
+      <h>140</h>
+    </coordinates>
+    <panel_attributes>**Utilisateur**
+--
+- id: int
+- login: String
+- motdepasse: String
+- profil: String
+--
++ getId(): int
++ getLogin(): String
++ getProfil(): String
++ isManager(): boolean
++ isReceptionniste(): boolean
++ isValid(): boolean</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>250</x>
+      <y>100</y>
+      <w>420</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=0..*
+contient &gt;</panel_attributes>
+    <additional_attributes>10.0;20.0;400.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>550</x>
+      <y>100</y>
+      <w>120</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=0..*
+concerne &gt;</panel_attributes>
+    <additional_attributes>10.0;20.0;100.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>50</x>
+      <y>300</y>
+      <w>200</w>
+      <h>100</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;interface&gt;&gt;
+**IDao&lt;T&gt;**
+--
++ save(T): void
++ findById(id): T
++ findAll(): List&lt;T&gt;
++ update(T): void
++ delete(id): void</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>50</x>
+      <y>470</y>
+      <w>200</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>**AbstractDao&lt;T&gt;**
+--
+# connexionBD: ConnexionBD
+--
+# getConnection(): Connection</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>130</x>
+      <y>390</y>
+      <w>60</w>
+      <h>100</h>
+    </coordinates>
+    <panel_attributes>lt=.&gt;
+implements</panel_attributes>
+    <additional_attributes>10.0;80.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>50</x>
+      <y>620</y>
+      <w>200</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>**ChambresDAOImpl**
+--
+
+--
++ save(Chambre): void
++ findById(id): Chambre
++ rechercheDisponible(): List&lt;Chambre&gt;</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>310</x>
+      <y>620</y>
+      <w>180</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>**ClientDAOImpl**
+--
+
+--
++ save(Client): void
++ findById(id): Client
++ findAll(): List&lt;Client&gt;</panel_attributes>
+    <additional_attributes>
+</element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>540</x>
+      <y>620</y>
+      <w>200</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>**ReservationDAOImpl**
+--
+
+--
++ save(Reservation): void
++ findById(id): Reservation
++ findAll(): List&lt;Reservation&gt;</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>800</x>
+      <y>620</y>
+      <w>200</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>**UtilisateurDAOImpl**
+--
+
+--
++ save(Utilisateur): void
++ findById(id): Utilisateur
++ findAll(): List&lt;Utilisateur&gt;</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>120</x>
+      <y>540</y>
+      <w>60</w>
+      <h>100</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;|--</panel_attributes>
+    <additional_attributes>10.0;80.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>200</x>
+      <y>500</y>
+      <w>150</w>
+      <h>140</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;|--</panel_attributes>
+    <additional_attributes>10.0;120.0;140.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>200</x>
+      <y>500</y>
+      <w>380</w>
+      <h>140</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;|--</panel_attributes>
+    <additional_attributes>10.0;120.0;360.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>200</x>
+      <y>520</y>
+      <w>640</w>
+      <h>120</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;|--</panel_attributes>
+    <additional_attributes>10.0;100.0;620.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>350</x>
+      <y>300</y>
+      <w>200</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;interface&gt;&gt;
+**IChambreDao**
+--
++ rechercheDisponible(debut, fin): 
+  List&lt;Chambre&gt;</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>650</x>
+      <y>300</y>
+      <w>180</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;interface&gt;&gt;
+**IClientDao**
+--
++ findByEmail(email): 
+  Client</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>900</x>
+      <y>300</y>
+      <w>200</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;interface&gt;&gt;
+**IReservationDao**
+--
++ findByChambreId(id): 
+  List&lt;Reservation&gt;</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>130</x>
+      <y>370</y>
+      <w>270</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10.0;30.0;250.0;30.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>130</x>
+      <y>370</y>
+      <w>570</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10.0;30.0;550.0;30.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>130</x>
+      <y>370</y>
+      <w>820</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10.0;30.0;800.0;30.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1250</x>
+      <y>300</y>
+      <w>200</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;singleton&gt;&gt;
+**ConnexionBD**
+--
+- connexion: Connection
+--
++ getInstance(): ConnexionBD
++ getConnection(): Connection</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>230</x>
+      <y>500</y>
+      <w>1050</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+utilise</panel_attributes>
+    <additional_attributes>10.0;20.0;1030.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>50</x>
+      <y>800</y>
+      <w>300</w>
+      <h>150</h>
+    </coordinates>
+    <panel_attributes>**Servlets (Couche Contrôleur)**
+--
+AccueilServlet
+ChambreServlet
+ClientServlet
+ConnexionServlet
+DeconnexionServlet
+ReservationServlet
+--
+Gère les requêtes HTTP
+Utilise les DAOs
+Valide les sessions utilisateur</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>200</x>
+      <y>700</y>
+      <w>100</w>
+      <h>120</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+utilise</panel_attributes>
+    <additional_attributes>10.0;100.0;50.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Note</id>
+    <coordinates>
+      <x>650</x>
+      <y>800</y>
+      <w>350</w>
+      <h>100</h>
+    </coordinates>
+    <panel_attributes>**Architecture du Projet GestionHotel**
+// Couches :
+1. Modèles (model): Entités métier
+2. DAOs (dao): Accès données
+3. Servlets (controleur): Logique métier
+4. JSP: Présentation (vues)
+
+bgcolor=lightyellow</panel_attributes>
+    </additional_attributes>
+  </element>
+</diagram>
