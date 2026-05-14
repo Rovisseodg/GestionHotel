@@ -14,8 +14,8 @@
 
     <!-- ── Propriétés ── -->
     <properties>
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        <maven.compiler.source>25</maven.compiler.source>
+        <maven.compiler.target>25</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <failOnMissingWebXml>false</failOnMissingWebXml>
     </properties>
@@ -64,6 +64,15 @@
     <build>
         <finalName>GestionHotel</finalName>
         <plugins>
+            <!-- Plugin Maven Compiler -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.12.0</version>
+                <configuration>
+                    <release>25</release>
+                </configuration>
+            </plugin>
             <!-- Plugin Maven WAR -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
